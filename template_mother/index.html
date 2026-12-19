@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Hari Ibu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       TEMA & VARIABEL WARNA (Bebas disesuaikan per client)
+       ============================================================ */
+    :root {
+      --bg: #faf6f1;
+      --bg-soft: #f2ebe2;
+      --surface: #fffdf9;
+      --primary: #822b35;       /* Oxblood / Burgundy kalem */
+      --primary-deep: #5a1c24;
+      --primary-soft: #b26e78;  /* Dusty rose redup */
+      --accent: #b88b58;        /* Warm bronze */
+      --sage: #586e63;          /* Hijau daun editorial */
+      --ink: #241c1e;
+      --ink-muted: #68595b;
+      --line: rgba(36, 28, 30, 0.11);
+      --radius-lg: 20px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-slow: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      /* Pakai clip agar position: sticky pada horizontal scroll tetap berjalan */
+      overflow-x: clip;
+      line-height: 1.65;
+    }
+
+    /* Tekstur grain kertas yang sangat tipis (nuansa editorial cetak) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ============================================================
+       1. HERO / OPENING — SLOW, TENANG & MENYENTUH
+       ============================================================ */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px 92px;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 252, 247, 0.92), transparent 62%),
+        radial-gradient(circle at 18% 82%, rgba(184, 139, 88, 0.09), transparent 45%),
+        radial-gradient(circle at 84% 18%, rgba(130, 43, 53, 0.06), transparent 42%),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    /* Garis bingkai hairline halus di atas hero */
+    .hero-top-rule {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, transparent, rgba(130, 43, 53, 0.45));
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 1.4s var(--ease-slow), opacity 1.4s var(--ease-slow);
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-date {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.6s var(--ease-slow), transform 1.6s var(--ease-slow);
+      transition-delay: 0.35s;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding: 2px 10px 8px;
+    }
+
+    .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(105%);
+      transition: transform 1.85s var(--ease-slow), opacity 1.5s var(--ease-slow);
+    }
+
+    .hero-title .top-line {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-style: italic;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero-title .top-line .line-inner {
+      transition-delay: 0.9s;
+    }
+
+    .hero-title .main-line {
+      font-size: clamp(3.3rem, 9.2vw, 6.8rem);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero-title .main-line .line-inner {
+      transition-delay: 1.55s;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: scaleX(0);
+      transition: transform 1.4s var(--ease-slow), opacity 1.2s var(--ease-slow);
+      transition-delay: 2.35s;
+    }
+
+    .hero-for {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.28rem, 2.5vw, 1.55rem);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--primary-deep);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.7s var(--ease-slow), transform 1.7s var(--ease-slow);
+      transition-delay: 2.6s;
+    }
+
+    .hero-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 500px;
+      margin-bottom: 42px;
+    }
+
+    .hero-whisper {
+      font-size: clamp(0.9rem, 1.65vw, 0.99rem);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.9s var(--ease-slow), transform 1.9s var(--ease-slow);
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(130, 43, 53, 0.35);
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 1.5s var(--ease-slow) 5s,
+        transform 1.5s var(--ease-slow) 5s,
+        background 0.45s ease,
+        color 0.45s ease,
+        border-color 0.45s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fffdf9;
+    }
+
+    .hero-cta svg {
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .hero-cta:hover svg {
+      transform: translateY(3px);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      opacity: 0;
+      transition: opacity 1.4s ease 5.8s;
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, rgba(130, 43, 53, 0.55), transparent);
+      animation: cuePulse 2.6s ease-in-out infinite;
+    }
+
+    /* State aktif saat halaman siap (diberi class oleh JS) */
+    .hero.is-ready .hero-top-rule {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    .hero.is-ready .hero-date,
+    .hero.is-ready .hero-for,
+    .hero.is-ready .hero-whisper,
+    .hero.is-ready .hero-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero.is-ready .line-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero.is-ready .hero-divider {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .hero.is-ready .scroll-cue {
+      opacity: 0.72;
+    }
+
+    @keyframes cuePulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.85; }
+      50% { transform: scaleY(0.5); opacity: 0.3; }
+    }
+
+    /* ============================================================
+       2. HORIZONTAL SCROLL + ANIMASI IBU & ANAK BERTUMBUH
+          (Dipertahankan utuh sesuai versi yang sudah disukai)
+       ============================================================ */
+    .journey-wrapper {
+      position: relative;
+      z-index: 2;
+      height: 460vh;
+      background: var(--bg);
+    }
+
+    .journey-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #faf6f1 0%, #f5ede3 66%, #efe3d5 100%);
+      transition: background 0.6s linear;
+    }
+
+    .journey-sunset-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 76% 42%, rgba(201, 151, 91, 0.34), rgba(181, 101, 118, 0.16) 46%, transparent 72%);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .journey-hud {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px clamp(20px, 4vw, 48px) 0;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(36, 28, 30, 0.08);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .hud-progress-wrap {
+      flex: 1;
+      max-width: 260px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(36, 28, 30, 0.1);
+      overflow: hidden;
+    }
+
+    .hud-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .hud-counter {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .journey-track-viewport {
+      position: relative;
+      z-index: 6;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-bottom: clamp(165px, 24vh, 215px);
+      padding-top: 16px;
+    }
+
+    .journey-track {
+      display: flex;
+      align-items: center;
+      gap: clamp(46px, 6.5vw, 96px);
+      padding-left: clamp(28px, 10vw, 130px);
+      padding-right: clamp(48px, 18vw, 240px);
+      will-change: transform;
+    }
+
+    .track-intro {
+      flex: 0 0 auto;
+      width: clamp(250px, 32vw, 390px);
+      padding-right: 12px;
+    }
+
+    .track-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .track-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .track-desc {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+
+    .track-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .memory-card {
+      flex: 0 0 auto;
+      width: clamp(210px, 56vw, 268px);
+      background: #ffffff;
+      padding: 12px 12px 18px;
+      border-radius: 10px;
+      box-shadow:
+        0 20px 44px -22px rgba(36, 28, 30, 0.25),
+        0 2px 8px rgba(36, 28, 30, 0.04);
+      transform: translateY(var(--offset-y, 0px)) rotate(var(--tilt, 0deg));
+      transition: transform 0.55s var(--ease-out), box-shadow 0.45s ease;
+      cursor: pointer;
+    }
+
+    .memory-card:hover,
+    .memory-card.is-active {
+      transform: translateY(calc(var(--offset-y, 0px) - 8px)) rotate(0deg) scale(1.025);
+      box-shadow:
+        0 28px 56px -22px rgba(140, 47, 57, 0.26),
+        0 4px 12px rgba(36, 28, 30, 0.06);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #efe6dc, #e5d5cb);
+      margin-bottom: 14px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+    }
+
+    .memory-card:hover .photo-frame img {
+      transform: scale(1.05);
+    }
+
+    .photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--ink-muted);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(160deg, #f3ebe2, #e7d8ce);
+    }
+
+    .photo-placeholder svg {
+      width: 34px;
+      height: 34px;
+      color: var(--primary-soft);
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .photo-placeholder strong {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .photo-placeholder span {
+      font-size: 0.7rem;
+      opacity: 0.75;
+      word-break: break-all;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .memory-meta {
+      padding: 0 4px;
+    }
+
+    .memory-year {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .memory-caption {
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.48;
+      font-weight: 400;
+    }
+
+    .track-outro {
+      flex: 0 0 auto;
+      width: clamp(230px, 30vw, 330px);
+      padding: 24px 0;
+    }
+
+    .track-outro p {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .parallax-hills {
+      position: absolute;
+      bottom: 34px;
+      left: 0;
+      width: 240vw;
+      height: 165px;
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform;
+      opacity: 0.85;
+    }
+
+    .ground-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 52px;
+      background: linear-gradient(180deg, #e7d8c8 0%, #dcc8b5 100%);
+      border-top: 1px solid rgba(140, 47, 57, 0.18);
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .ground-marks {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      display: flex;
+      gap: 72px;
+      will-change: transform;
+    }
+
+    .ground-mark {
+      width: 18px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(140, 47, 57, 0.22);
+      flex-shrink: 0;
+    }
+
+    .ground-mark:nth-child(even) {
+      width: 8px;
+      transform: translateY(10px);
+      background: rgba(201, 151, 91, 0.36);
+    }
+
+    .duo-stage {
+      position: absolute;
+      left: clamp(12px, 6vw, 84px);
+      bottom: 24px;
+      width: clamp(175px, 24vw, 245px);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .duo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* ============================================================
+       3. SECTION SURAT INTERAKTIF — KLIK AMPLOP BARU TERBUKA
+       ============================================================ */
+    .letter-section {
+      position: relative;
+      z-index: 2;
+      padding: clamp(92px, 12vw, 148px) 24px;
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-top: 1px solid rgba(36, 28, 30, 0.05);
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .letter-intro-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 500;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 52px;
+      line-height: 1.25;
+    }
+
+    /* Amplop interaktif */
+    .envelope-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .envelope-button {
+      position: relative;
+      width: min(92vw, 370px);
+      aspect-ratio: 37 / 24;
+      perspective: 1200px;
+      cursor: pointer;
+      display: block;
+      transition: transform 0.6s var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-button:hover:not(.is-open) {
+      transform: translateY(-6px);
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      inset: 8% 4% -6%;
+      background: radial-gradient(ellipse at center, rgba(36, 28, 30, 0.2), transparent 72%);
+      z-index: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      background: #e5d8c8;
+      box-shadow: 0 2px 12px rgba(36, 28, 30, 0.08);
+      z-index: 1;
+    }
+
+    /* Isi dalam amplop */
+    .envelope-lining {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #d8c6b2 0%, #e7dbcb 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Lembaran kartu kecil yang mengintip keluar saat amplop terbuka */
+    .envelope-slip {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 10%;
+      height: 82%;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid rgba(184, 139, 88, 0.28);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      z-index: 2;
+      box-shadow: 0 -2px 16px rgba(36, 28, 30, 0.07);
+      transform: translateY(6%);
+      transition: transform 0.9s var(--ease-slow) 0.55s;
+    }
+
+    .slip-to {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .slip-line {
+      width: 68%;
+      height: 1px;
+      background: rgba(36, 28, 30, 0.12);
+    }
+
+    .slip-line.short {
+      width: 46%;
+    }
+
+    /* Lipatan kiri, kanan, bawah (menggunakan clip-path tajam & responsif) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .env-left, .env-right, .env-bottom {
+      position: absolute;
+      inset: 0;
+    }
+
+    .env-left {
+      background: #efe5d8;
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .env-right {
+      background: #eae0d2;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .env-bottom {
+      background: linear-gradient(180deg, #f3ebdf 0%, #eadfce 100%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      filter: drop-shadow(0 -1px 2px rgba(36, 28, 30, 0.06));
+    }
+
+    /* Tutup amplop 3D */
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      z-index: 4;
+      transition: transform 0.85s var(--ease-slow), z-index 0s linear 0.42s;
+      pointer-events: none;
+    }
+
+    .flap-triangle {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f7f0e6 0%, #ebe0d1 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      filter: drop-shadow(0 2px 3px rgba(36, 28, 30, 0.08));
+    }
+
+    /* Segel lilin dengan monogram otomatis dari namaIbu */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #a63d49 0%, var(--primary) 58%, var(--primary-deep) 100%);
+      box-shadow:
+        0 6px 14px -2px rgba(36, 15, 18, 0.35),
+        inset 0 2px 3px rgba(255, 224, 220, 0.22),
+        inset 0 -3px 6px rgba(40, 10, 14, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.45s var(--ease-out);
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 232, 224, 0.38);
+    }
+
+    .wax-monogram {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #f9ebe4;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(40, 10, 14, 0.35);
+    }
+
+    /* Hint halus di bawah amplop sebelum dibuka */
+    .envelope-hint {
+      margin-top: 26px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-hint::before,
+    .envelope-hint::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: rgba(130, 43, 53, 0.28);
+    }
+
+    /* State terbuka */
+    .envelope-stage.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -62%) scale(0.8);
+      pointer-events: none;
+    }
+
+    .envelope-stage.is-open .envelope-flap {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    .envelope-stage.is-open .envelope-slip {
+      transform: translateY(-34%);
+    }
+
+    .envelope-stage.is-open .envelope-button {
+      margin-top: 48px;
+    }
+
+    .envelope-stage.is-open .envelope-hint {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+
+    /* Lembaran surat utama yang membentang halus setelah amplop dibuka */
+    .letter-expand {
+      width: 100%;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-18px);
+      transition:
+        grid-template-rows 1.15s var(--ease-slow) 0.95s,
+        opacity 1s var(--ease-slow) 1.05s,
+        transform 1.1s var(--ease-slow) 1.05s;
+    }
+
+    .letter-expand-inner {
+      overflow: hidden;
+    }
+
+    .envelope-stage.is-open .letter-expand {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-sheet {
+      margin-top: 26px;
+      background: var(--surface);
+      padding: clamp(36px, 6vw, 68px) clamp(26px, 6vw, 64px);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 68px -38px rgba(36, 28, 30, 0.24);
+      border: 1px solid rgba(184, 139, 88, 0.24);
+      position: relative;
+    }
+
+    .letter-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 139, 88, 0.14);
+      pointer-events: none;
+    }
+
+    .letter-salutation {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: clamp(0.95rem, 1.65vw, 1.02rem);
+      color: #3a2e30;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .letter-body p {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s var(--ease-slow), transform 0.9s var(--ease-slow);
+    }
+
+    .envelope-stage.is-open .letter-body p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-signature {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .refold-btn {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .refold-btn:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .sig-right {
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .letter-closing {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .letter-sender {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    /* Reveal scroll standar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1s var(--ease-slow), transform 1s var(--ease-slow);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       4. SECTION PENUTUP — BUNGA KECIL DISIRAM → MEKAR → CLOSING
+       ============================================================ */
+    .closing-section {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      padding: clamp(92px, 12vw, 136px) 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #f6efe7;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(130, 43, 53, 0.2), transparent 55%),
+        linear-gradient(180deg, #271518 0%, #170e10 100%);
+      overflow: hidden;
+    }
+
+    .bloom-lead {
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(232, 196, 152, 0.78);
+      margin-bottom: 20px;
+      transition: opacity 0.8s ease;
+    }
+
+    .flower-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flower-trigger {
+      position: relative;
+      width: min(86vw, 310px);
+      aspect-ratio: 300 / 320;
+      cursor: pointer;
+      display: block;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flower-trigger:focus-visible {
+      outline: 1px dashed rgba(232, 196, 152, 0.6);
+      outline-offset: 8px;
+      border-radius: 16px;
+    }
+
+    .flower-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Ring halus di sekitar kuncup sebelum disiram */
+    .bud-pulse {
+      transform-origin: center;
+      animation: budRing 2.8s ease-out infinite;
+    }
+
+    @keyframes budRing {
+      0% { transform: scale(0.7); opacity: 0.65; }
+      75% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    .flower-stage.has-started .bud-pulse {
+      animation: none;
+      opacity: 0;
+    }
+
+    /* Teko siram yang datang, miring menyiram, lalu pergi */
+    .can-mover {
+      opacity: 0;
+      transform: translate(238px, 128px);
+      transition: transform 0.9s var(--ease-slow), opacity 0.55s ease;
+    }
+
+    .flower-stage.is-watering .can-mover {
+      opacity: 1;
+      transform: translate(178px, 108px);
+    }
+
+    .flower-stage.is-done-watering .can-mover {
+      opacity: 0;
+      transform: translate(250px, 118px);
+      transition: transform 0.95s var(--ease-slow), opacity 0.6s ease 0.15s;
+    }
+
+    .can-pivot {
+      transform: rotate(0deg);
+      transition: transform 0.65s var(--ease-out) 0.55s;
+    }
+
+    .flower-stage.is-watering .can-pivot {
+      transform: rotate(-34deg);
+    }
+
+    .flower-stage.is-done-watering .can-pivot {
+      transform: rotate(0deg);
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    /* Tetesan air jatuh saat menyiram */
+    .water-drops {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .flower-stage.is-pouring .water-drops {
+      opacity: 1;
+    }
+
+    .drop {
+      opacity: 0;
+    }
+
+    .flower-stage.is-pouring .drop {
+      animation: dropFall 0.72s linear infinite;
+    }
+    .flower-stage.is-pouring .drop-2 { animation-delay: 0.16s; }
+    .flower-stage.is-pouring .drop-3 { animation-delay: 0.34s; }
+    .flower-stage.is-pouring .drop-4 { animation-delay: 0.5s; }
+    .flower-stage.is-pouring .drop-5 { animation-delay: 0.26s; }
+
+    @keyframes dropFall {
+      0% { transform: translate(0, 0) scaleY(0.8); opacity: 0; }
+      18% { opacity: 0.9; }
+      85% { opacity: 0.75; }
+      100% { transform: translate(-18px, 128px) scaleY(1.2); opacity: 0; }
+    }
+
+    /* Efek tanah menjadi lembap */
+    .soil-wet {
+      opacity: 0;
+      transition: opacity 1.1s ease 0.4s;
+    }
+
+    .flower-stage.is-pouring .soil-wet,
+    .flower-stage.is-blooming .soil-wet {
+      opacity: 0.58;
+    }
+
+    .soil-ripple {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+
+    .flower-stage.is-pouring .soil-ripple {
+      animation: rippleOut 1s ease-out infinite;
+    }
+    .flower-stage.is-pouring .soil-ripple.r2 {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.4); opacity: 0.65; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* Pertumbuhan batang & daun (awal kecil, mekar tinggi saat blooming) */
+    .stem-grow {
+      transform: scaleY(0.32);
+      transition: transform 2.2s var(--ease-slow);
+    }
+
+    .flower-stage.is-blooming .stem-grow {
+      transform: scaleY(1);
+    }
+
+    /* Ayunan lembut setelah mekar */
+    .stem-sway {
+      transform: rotate(0deg);
+    }
+
+    .flower-stage.is-bloomed .stem-sway {
+      animation: gentleSway 6.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.1deg); }
+    }
+
+    .leaf-l1 {
+      transform: scale(0.28) rotate(-32deg);
+      opacity: 0.75;
+      transition: transform 1.6s var(--ease-slow) 0.45s, opacity 1.2s ease 0.45s;
+    }
+    .leaf-r1 {
+      transform: scale(0.26) rotate(32deg);
+      opacity: 0.75;
+      transition: transform 1.6s var(--ease-slow) 0.65s, opacity 1.2s ease 0.65s;
+    }
+    .leaf-l2 {
+      transform: scale(0) rotate(-18deg);
+      opacity: 0;
+      transition: transform 1.6s var(--ease-slow) 0.95s, opacity 1.1s ease 0.95s;
+    }
+    .leaf-r2 {
+      transform: scale(0) rotate(18deg);
+      opacity: 0;
+      transition: transform 1.6s var(--ease-slow) 1.15s, opacity 1.1s ease 1.15s;
+    }
+
+    .flower-stage.is-blooming .leaf-l1 {
+      transform: scale(1) rotate(-52deg);
+      opacity: 1;
+    }
+    .flower-stage.is-blooming .leaf-r1 {
+      transform: scale(1) rotate(50deg);
+      opacity: 1;
+    }
+    .flower-stage.is-blooming .leaf-l2 {
+      transform: scale(0.88) rotate(-42deg);
+      opacity: 1;
+    }
+    .flower-stage.is-blooming .leaf-r2 {
+      transform: scale(0.85) rotate(40deg);
+      opacity: 1;
+    }
+
+    /* Kepala bunga ikut naik mengikuti tinggi batang */
+    .bloom-head-pos {
+      transform: translate(150px, 196px);
+      transition: transform 2.2s var(--ease-slow);
+    }
+
+    .flower-stage.is-blooming .bloom-head-pos {
+      transform: translate(150px, 108px);
+    }
+
+    /* Cahaya hangat lembut muncul saat mekar */
+    .bloom-glow {
+      opacity: 0;
+      transform: scale(0.3);
+      transition: opacity 2.2s ease 1.2s, transform 2.4s var(--ease-slow) 1.2s;
+    }
+
+    .flower-stage.is-blooming .bloom-glow {
+      opacity: 0.95;
+      transform: scale(1.1);
+    }
+
+    /* Skala awal kuncup kecil -> mekar penuh */
+    .bloom-scale {
+      transform: scale(0.38);
+      transition: transform 2.4s var(--ease-slow) 0.35s;
+    }
+
+    .flower-stage.is-blooming .bloom-scale {
+      transform: scale(1);
+    }
+
+    /* Kelopak berlapis membuka perlahan */
+    .p-out-l { transform: rotate(-10deg) scale(0.76); transition: transform 2.1s var(--ease-slow) 1.1s; }
+    .p-out-r { transform: rotate(10deg) scale(0.76); transition: transform 2.1s var(--ease-slow) 1.1s; }
+    .p-mid-l { transform: rotate(-7deg) scale(0.72); transition: transform 2s var(--ease-slow) 1.35s; }
+    .p-mid-r { transform: rotate(7deg) scale(0.72); transition: transform 2s var(--ease-slow) 1.35s; }
+    .p-in-l  { transform: rotate(-4deg) scale(0.68); transition: transform 1.9s var(--ease-slow) 1.6s; }
+    .p-in-r  { transform: rotate(4deg) scale(0.68); transition: transform 1.9s var(--ease-slow) 1.6s; }
+    .p-center { transform: scale(0.68); transition: transform 1.8s var(--ease-slow) 1.7s; }
+    .p-sepal-l { transform: rotate(-14deg); transition: transform 1.8s var(--ease-slow) 0.9s; }
+    .p-sepal-r { transform: rotate(14deg); transition: transform 1.8s var(--ease-slow) 0.9s; }
+    .stamens { opacity: 0; transform: scale(0.4); transition: opacity 1.4s ease 2.1s, transform 1.4s var(--ease-slow) 2.1s; }
+
+    .flower-stage.is-blooming .p-out-l { transform: rotate(-64deg) scale(1); }
+    .flower-stage.is-blooming .p-out-r { transform: rotate(64deg) scale(1); }
+    .flower-stage.is-blooming .p-mid-l { transform: rotate(-36deg) scale(1); }
+    .flower-stage.is-blooming .p-mid-r { transform: rotate(36deg) scale(1); }
+    .flower-stage.is-blooming .p-in-l  { transform: rotate(-16deg) scale(1); }
+    .flower-stage.is-blooming .p-in-r  { transform: rotate(16deg) scale(1); }
+    .flower-stage.is-blooming .p-center { transform: scale(1); }
+    .flower-stage.is-blooming .p-sepal-l { transform: rotate(-66deg); }
+    .flower-stage.is-blooming .p-sepal-r { transform: rotate(66deg); }
+    .flower-stage.is-blooming .stamens { opacity: 1; transform: scale(1); }
+
+    /* Petunjuk singkat di bawah pot */
+    .flower-prompt {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: rgba(246, 239, 231, 0.72);
+      letter-spacing: 0.03em;
+      min-height: 24px;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Kalimat penutup muncul perlahan HANYA setelah bunga mekar */
+    .closing-reveal-wrap {
+      width: 100%;
+      max-width: 620px;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 1.4s var(--ease-slow),
+        opacity 1.2s var(--ease-slow) 0.15s;
+    }
+
+    .closing-reveal-inner {
+      overflow: hidden;
+    }
+
+    .closing-section.show-closing .closing-reveal-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .closing-section.show-closing .bloom-lead {
+      opacity: 0.35;
+    }
+
+    .closing-content {
+      padding-top: 32px;
+    }
+
+    .closing-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #dfb98a;
+      margin-bottom: 14px;
+    }
+
+    .closing-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.9rem, 4.4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: #fff8f1;
+      margin-bottom: 20px;
+    }
+
+    .closing-text {
+      font-size: clamp(0.94rem, 1.7vw, 1.02rem);
+      font-weight: 300;
+      color: rgba(246, 239, 231, 0.82);
+      line-height: 1.85;
+      margin-bottom: 26px;
+    }
+
+    .closing-quote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      line-height: 1.5;
+      color: #f0cfb0;
+      margin-bottom: 38px;
+    }
+
+    .closing-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 239, 231, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff8f1;
+      font-size: 0.84rem;
+      font-weight: 400;
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ease-out);
+    }
+
+    .replay-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(246, 239, 231, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .rebloom-btn {
+      font-size: 0.8rem;
+      color: rgba(246, 239, 231, 0.6);
+      padding: 10px 14px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .rebloom-btn:hover {
+      color: #f0cfb0;
+      border-bottom-color: rgba(240, 207, 176, 0.5);
+    }
+
+    .footer-note {
+      margin-top: 52px;
+      font-size: 0.75rem;
+      color: rgba(246, 239, 231, 0.42);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       FLOATING MUSIC PLAYER
+       ============================================================ */
+    .music-pill {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px 9px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(36, 28, 30, 0.1);
+      box-shadow: 0 12px 28px -12px rgba(36, 28, 30, 0.25);
+      color: var(--ink);
+      font-size: 0.79rem;
+      font-weight: 500;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+    }
+
+    .music-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -12px rgba(130, 43, 53, 0.28);
+    }
+
+    .music-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      width: 13px;
+    }
+
+    .music-bars span {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--primary);
+    }
+
+    .music-pill.playing .music-bars span:nth-child(1) { animation: barWave 0.85s ease-in-out infinite; }
+    .music-pill.playing .music-bars span:nth-child(2) { animation: barWave 0.85s ease-in-out 0.22s infinite; }
+    .music-pill.playing .music-bars span:nth-child(3) { animation: barWave 0.85s ease-in-out 0.44s infinite; }
+
+    @keyframes barWave {
+      0%, 100% { height: 4px; }
+      50% { height: 11px; }
+    }
+
+    .music-label {
+      max-width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 74px;
+      z-index: 45;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #241c1e;
+      color: #faf6f1;
+      font-size: 0.78rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       LIGHTBOX FOTO
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 15, 17, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-card {
+      max-width: min(92vw, 480px);
+      width: 100%;
+      background: #ffffff;
+      padding: 14px 14px 20px;
+      border-radius: 12px;
+      transform: scale(0.95);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .lightbox.open .lightbox-card {
+      transform: scale(1);
+    }
+
+    .lightbox-card img {
+      width: 100%;
+      max-height: 68svh;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-caption {
+      font-size: 0.9rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       RESPONSIVE MOBILE
+       ============================================================ */
+    @media (max-width: 720px) {
+      .hud-progress-wrap { max-width: 100px; }
+      .journey-track-viewport { padding-bottom: 175px; }
+      .memory-card { width: 215px; }
+      .duo-stage { left: 10px; bottom: 24px; width: 178px; }
+      .music-label { display: none; }
+      .music-pill { padding: 8px 11px 8px 8px; }
+      .envelope-stage.is-open .envelope-button { margin-top: 38px; }
+      .wax-seal { width: 48px; height: 48px; }
+      .wax-monogram { font-size: 1.15rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-top-rule, .hero-date, .line-inner, .hero-divider,
+      .hero-for, .hero-whisper, .hero-cta, .scroll-cue {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .scroll-cue-line, .bud-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO / OPENING -->
+  <header class="hero" id="hero">
+    <div class="hero-top-rule" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="hero-date" id="heroDate"></p>
+
+      <h1 class="hero-title">
+        <span class="line-mask top-line">
+          <span class="line-inner" id="heroTitleTop"></span>
+        </span>
+        <span class="line-mask main-line">
+          <span class="line-inner" id="heroTitleMain"></span>
+        </span>
+      </h1>
+
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <p class="hero-for" id="heroFor"></p>
+
+      <div class="hero-lines" id="heroLines"></div>
+
+      <button class="hero-cta" id="startBtn" type="button">
+        <span id="heroButtonText"></span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>Gulir pelan</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </header>
+
+  <!-- 2. HORIZONTAL SCROLL JOURNEY + ANIMASI IBU & ANAK (TIDAK DIUBAH) -->
+  <section class="journey-wrapper" id="journey" aria-label="Perjalanan kenangan bersama Ibu">
+    <div class="journey-sticky">
+      <div class="journey-sunset-glow" id="sunsetGlow"></div>
+
+      <div class="journey-hud">
+        <div class="hud-pill">
+          <span class="hud-dot"></span>
+          <span id="stageLabel">Masa Balita</span>
+        </div>
+        <div class="hud-progress-wrap" aria-hidden="true">
+          <div class="hud-progress-bar" id="progressBar"></div>
+        </div>
+        <div class="hud-counter" id="photoCounter">01 / 08</div>
+      </div>
+
+      <div class="journey-track-viewport">
+        <div class="journey-track" id="journeyTrack">
+          <div class="track-intro">
+            <div class="track-eyebrow" id="journeyEyebrow"></div>
+            <h2 class="track-title" id="journeyTitle"></h2>
+            <p class="track-desc" id="journeyDesc"></p>
+            <div class="track-hint">
+              <span>Terus scroll ke bawah</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div id="photosMount" style="display: contents;"></div>
+
+          <div class="track-outro">
+            <p id="journeyOutro"></p>
+          </div>
+        </div>
+      </div>
+
+      <svg class="parallax-hills" id="parallaxHills" viewBox="0 0 1800 180" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,130 Q160,55 340,120 T720,108 T1120,122 T1500,90 T1800,125 L1800,180 L0,180 Z" fill="rgba(215, 194, 178, 0.42)" />
+        <path d="M0,148 Q220,96 460,142 T940,132 T1380,146 T1800,128 L1800,180 L0,180 Z" fill="rgba(203, 178, 160, 0.48)" />
+      </svg>
+
+      <div class="duo-stage" aria-hidden="true">
+        <svg class="duo-svg" id="duoSvg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="118" cy="206" rx="72" ry="5" fill="rgba(60, 30, 34, 0.13)" />
+
+          <g id="duoHeart" opacity="0" transform="translate(116, 22)">
+            <path d="M0,4 C-4,-2 -11,0 -11,6 C-11,11 -4,15 0,18 C4,15 11,11 11,6 C11,0 4,-2 0,4 Z" fill="#B56576" />
+          </g>
+
+          <!-- IBU -->
+          <g id="motherGroup">
+            <g id="momLegBack">
+              <path d="M84,152 L84,200" stroke="#4C3236" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="87" cy="202" rx="6.5" ry="3.2" fill="#3A2428" />
+            </g>
+            <g id="momLegFront">
+              <path d="M91,152 L91,200" stroke="#5A3C41" stroke-width="6.5" stroke-linecap="round" />
+              <ellipse cx="94" cy="202" rx="6.5" ry="3.2" fill="#3A2428" />
+            </g>
+            <g id="momArmBack">
+              <path d="M80,86 L76,126" stroke="#E4BCA2" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M80,85 L77,108" stroke="#7A2630" stroke-width="7.2" stroke-linecap="round" />
+            </g>
+            <path d="M77,82 Q88,78 99,82 L103,116 L112,174 Q88,180 64,174 L74,116 Z" fill="#8C2F39" />
+            <path d="M75,83 Q88,92 101,83 Q102,94 96,105 Q88,108 78,103 Z" fill="#F4EAE0" />
+            <path d="M74,115 Q88,119 102,115" stroke="#C9975B" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <rect x="83.5" y="66" width="9" height="16" rx="4" fill="#EBC4A8" />
+            <circle cx="88" cy="54" r="14.5" fill="#EBC4A8" />
+            <circle cx="71.5" cy="50" r="8.2" fill="#2E1F22" />
+            <path d="M73.5,56 C71.5,41 85,36.5 96,41 C102.5,43.5 103.5,50 102.5,53 C98,46 89,44 82,47 C77.5,49 76,55 76,60 Z" fill="#2E1F22" />
+            <g id="momSilver" opacity="0">
+              <path d="M75,46 C79,40.5 87.5,39 95,42" stroke="#E0DAD7" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <circle cx="71.5" cy="50" r="5" fill="none" stroke="#E0DAD7" stroke-width="1.8" stroke-dasharray="6 4" />
+            </g>
+            <circle cx="96.5" cy="54" r="1.4" fill="#2E1F22" />
+            <circle cx="94" cy="58" r="2.2" fill="#D98A82" opacity="0.35" />
+            <path d="M97,60.5 Q99.5,61.5 101,59.5" stroke="#B67B6B" stroke-width="1.2" fill="none" stroke-linecap="round" />
+            <g id="momArmRight">
+              <path d="M96,86 L96,128" stroke="#EBC4A8" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M96,85 L96,109" stroke="#8C2F39" stroke-width="7.4" stroke-linecap="round" />
+              <circle cx="96" cy="129" r="3" fill="#EBC4A8" />
+            </g>
+          </g>
+
+          <!-- ANAK 1: BALITA -->
+          <g id="childStage1" opacity="1">
+            <g id="c1LegBack">
+              <path d="M133,183 L133,201" stroke="#D9B296" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="135" cy="203" rx="5" ry="2.6" fill="#7A4C36" />
+            </g>
+            <g id="c1LegFront">
+              <path d="M139,183 L139,201" stroke="#EBC4A8" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="141" cy="203" rx="5" ry="2.6" fill="#7A4C36" />
+            </g>
+            <path d="M128,159 L121,123" stroke="#EBC4A8" stroke-width="4" stroke-linecap="round" />
+            <path d="M126,156 Q136,153 146,156 L149,184 Q136,188 123,184 Z" fill="#C9975B" />
+            <g id="c1ArmFront">
+              <path d="M142,159 L146,174" stroke="#EBC4A8" stroke-width="4" stroke-linecap="round" />
+            </g>
+            <rect x="132" y="148" width="8" height="8" rx="3" fill="#EBC4A8" />
+            <circle cx="136" cy="141" r="12" fill="#EBC4A8" />
+            <path d="M124.5,141 C124,130 135,126 144,130 C148,132 148.5,137 148,139 C143,134 134,134 128,139 Z" fill="#2E1F22" />
+            <circle cx="142.5" cy="141.5" r="1.2" fill="#2E1F22" />
+            <circle cx="140.5" cy="144.5" r="2" fill="#D98A82" opacity="0.38" />
+          </g>
+
+          <!-- ANAK 2: ANAK-ANAK -->
+          <g id="childStage2" opacity="0">
+            <rect x="128" y="128" width="10" height="24" rx="4" fill="#B56576" />
+            <g id="c2LegBack">
+              <path d="M141,166 L141,200" stroke="#4D6268" stroke-width="5.8" stroke-linecap="round" />
+              <ellipse cx="143.5" cy="202" rx="5.5" ry="2.8" fill="#3B464B" />
+            </g>
+            <g id="c2LegFront">
+              <path d="M147,166 L147,200" stroke="#5A7278" stroke-width="5.8" stroke-linecap="round" />
+              <ellipse cx="149.5" cy="202" rx="5.5" ry="2.8" fill="#3B464B" />
+            </g>
+            <path d="M136,130 L125,119" stroke="#EBC4A8" stroke-width="4.4" stroke-linecap="round" />
+            <path d="M134,126 Q144,123 154,126 L156,166 L132,166 Z" fill="#D9A875" />
+            <g id="c2ArmFront">
+              <path d="M151,130 L154,154" stroke="#EBC4A8" stroke-width="4.4" stroke-linecap="round" />
+            </g>
+            <rect x="140" y="117" width="8" height="10" rx="3" fill="#EBC4A8" />
+            <circle cx="144" cy="109" r="12.5" fill="#EBC4A8" />
+            <path d="M132,109 C131,97 142,93 152,97 C156,99 156.5,105 156,107 C150,101 141,101 135,107 Z" fill="#2E1F22" />
+            <circle cx="151" cy="109.5" r="1.25" fill="#2E1F22" />
+            <circle cx="148.5" cy="113" r="2" fill="#D98A82" opacity="0.35" />
+          </g>
+
+          <!-- ANAK 3: REMAJA -->
+          <g id="childStage3" opacity="0">
+            <g id="c3LegBack">
+              <path d="M145,144 L145,200" stroke="#363237" stroke-width="6.4" stroke-linecap="round" />
+              <ellipse cx="148" cy="202" rx="6.2" ry="3" fill="#262226" />
+            </g>
+            <g id="c3LegFront">
+              <path d="M151,144 L151,200" stroke="#454046" stroke-width="6.4" stroke-linecap="round" />
+              <ellipse cx="154" cy="202" rx="6.2" ry="3" fill="#262226" />
+            </g>
+            <path d="M136,92 Q148,88 160,92 L161,145 L135,145 Z" fill="#4E6E65" />
+            <path d="M146,92 L150,92 L149.5,144 L146.5,144 Z" fill="#F4EAE0" opacity="0.7" />
+            <g id="c3ArmFront">
+              <path d="M156,97 L158,131" stroke="#EBC4A8" stroke-width="4.8" stroke-linecap="round" />
+              <path d="M156,96 L157.5,118" stroke="#4E6E65" stroke-width="6.8" stroke-linecap="round" />
+            </g>
+            <rect x="144" y="80" width="8.5" height="12" rx="3.5" fill="#EBC4A8" />
+            <circle cx="148.5" cy="72" r="13" fill="#EBC4A8" />
+            <path d="M136,72 C135,59 147,55 157,59 C161,62 162,67 161,70 C155,64 145,64 139,70 Z" fill="#2E1F22" />
+            <circle cx="155.5" cy="72.5" r="1.3" fill="#2E1F22" />
+            <circle cx="153" cy="76" r="2" fill="#D98A82" opacity="0.3" />
+          </g>
+
+          <!-- ANAK 4: DEWASA -->
+          <g id="childStage4" opacity="0">
+            <g id="c4LegBack">
+              <path d="M144,134 L144,200" stroke="#2D3438" stroke-width="7.2" stroke-linecap="round" />
+              <ellipse cx="147.5" cy="202" rx="6.8" ry="3.2" fill="#212629" />
+            </g>
+            <g id="c4LegFront">
+              <path d="M152,134 L152,200" stroke="#394348" stroke-width="7.2" stroke-linecap="round" />
+              <ellipse cx="155.5" cy="202" rx="6.8" ry="3.2" fill="#212629" />
+            </g>
+            <path d="M134,74 L117,118" stroke="#354F52" stroke-width="6.4" stroke-linecap="round" />
+            <circle cx="116" cy="120" r="2.8" fill="#EBC4A8" />
+            <path d="M133,68 Q148,63 163,68 L164,136 L132,136 Z" fill="#354F52" />
+            <path d="M139,67 Q148,74 157,67 L154,78 Q148,80 142,78 Z" fill="#F4EAE0" />
+            <g id="c4ArmFront">
+              <path d="M159,74 L161,118" stroke="#EBC4A8" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M159,72 L160.5,104" stroke="#354F52" stroke-width="7.4" stroke-linecap="round" />
+            </g>
+            <rect x="143.5" y="54" width="9" height="14" rx="4" fill="#EBC4A8" />
+            <circle cx="148" cy="45" r="13.5" fill="#EBC4A8" />
+            <path d="M134.5,45 C133.5,31.5 146.5,27 157,31.5 C161.5,34 162.5,40 161.5,43 C155,36.5 144.5,36.5 138,43 Z" fill="#2E1F22" />
+            <circle cx="155.5" cy="45.5" r="1.3" fill="#2E1F22" />
+            <circle cx="153" cy="49" r="2" fill="#D98A82" opacity="0.28" />
+            <path d="M156,51.5 Q158.5,52.5 160,50.5" stroke="#B67B6B" stroke-width="1.2" fill="none" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="ground-stage" aria-hidden="true">
+        <div class="ground-marks" id="groundMarks"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTION SURAT INTERAKTIF (KLIK AMPLOP DULU BARU TERBUKA) -->
+  <section class="letter-section" id="ucapan">
+    <div class="reveal">
+      <div class="section-kicker" id="letterLabel"></div>
+      <h2 class="letter-intro-title" id="letterIntroTitle"></h2>
+    </div>
+
+    <div class="envelope-stage reveal" id="envelopeStage">
+      <button
+        class="envelope-button"
+        id="envelopeBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="letterExpand"
+        aria-label="Klik untuk membuka surat"
+      >
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope-body">
+          <div class="envelope-lining" aria-hidden="true"></div>
+
+          <div class="envelope-slip" aria-hidden="true">
+            <span class="slip-to" id="slipTo"></span>
+            <span class="slip-line"></span>
+            <span class="slip-line short"></span>
+          </div>
+
+          <div class="envelope-pocket" aria-hidden="true">
+            <div class="env-left"></div>
+            <div class="env-right"></div>
+            <div class="env-bottom"></div>
+          </div>
+
+          <div class="envelope-flap" aria-hidden="true">
+            <div class="flap-triangle"></div>
+          </div>
+
+          <div class="wax-seal" aria-hidden="true">
+            <span class="wax-monogram" id="waxMonogram">M</span>
+          </div>
+        </div>
+      </button>
+
+      <p class="envelope-hint" id="envelopeHint">Ketuk amplop untuk membuka surat</p>
+
+      <!-- Isi surat membentang mulus setelah amplop diklik -->
+      <div class="letter-expand" id="letterExpand">
+        <div class="letter-expand-inner">
+          <article class="letter-sheet">
+            <h3 class="letter-salutation" id="letterTitle"></h3>
+            <div class="letter-body" id="letterBody"></div>
+
+            <div class="letter-signature">
+              <button class="refold-btn" id="refoldBtn" type="button">Lipat kembali surat</button>
+              <div class="sig-right">
+                <div class="letter-closing" id="letterClosing"></div>
+                <div class="letter-sender" id="letterSender"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION PENUTUP: BUNGA KECIL DISIRAM → MEKAR → KALIMAT CLOSING -->
+  <footer class="closing-section" id="penutup">
+    <p class="bloom-lead" id="bloomLead">Satu hal kecil sebelum selesai</p>
+
+    <div class="flower-stage" id="flowerStage">
+      <button
+        class="flower-trigger"
+        id="flowerTrigger"
+        type="button"
+        aria-label="Klik bunga kecil ini untuk menyiramnya agar mekar"
+      >
+        <svg class="flower-svg" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bloomAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f2c4a2" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#b26e78" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#170e10" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b523f" />
+              <stop offset="45%" stop-color="#b57159" />
+              <stop offset="100%" stop-color="#7c4736" />
+            </linearGradient>
+
+            <linearGradient id="petalOuterGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#7d2b35" />
+              <stop offset="68%" stop-color="#b4646f" />
+              <stop offset="100%" stop-color="#e5bcc0" />
+            </linearGradient>
+
+            <linearGradient id="petalMidGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#8f3640" />
+              <stop offset="70%" stop-color="#c98088" />
+              <stop offset="100%" stop-color="#f3d8d6" />
+            </linearGradient>
+
+            <linearGradient id="petalInnerGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#a84e57" />
+              <stop offset="75%" stop-color="#e3a9a8" />
+              <stop offset="100%" stop-color="#fbf0eb" />
+            </linearGradient>
+
+            <linearGradient id="leafGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+              <stop offset="0%" stop-color="#3c4f46" />
+              <stop offset="100%" stop-color="#6b8577" />
+            </linearGradient>
+          </defs>
+
+          <!-- Bayangan halus di bawah pot -->
+          <ellipse cx="150" cy="296" rx="58" ry="6" fill="rgba(0, 0, 0, 0.36)" />
+
+          <!-- Aura hangat muncul saat bunga mekar -->
+          <g transform="translate(150, 108)">
+            <circle class="bloom-glow" cx="0" cy="0" r="88" fill="url(#bloomAura)" />
+          </g>
+
+          <!-- Lingkaran lembut penanda kuncup bisa diklik -->
+          <g transform="translate(150, 196)">
+            <circle class="bud-pulse" cx="0" cy="0" r="24" fill="none" stroke="rgba(235, 198, 162, 0.5)" stroke-width="1" />
+          </g>
+
+          <!-- BATANG, DAUN & BUNGA (pivot tepat di permukaan tanah y=236) -->
+          <g transform="translate(150, 236)">
+            <g class="stem-sway">
+              <g class="stem-grow">
+                <!-- Batang utama -->
+                <path
+                  d="M 0 0 C -3 -42, 4 -86, 0 -128"
+                  stroke="#587064"
+                  stroke-width="4.4"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+
+                <!-- Daun bawah kiri -->
+                <g transform="translate(-1, -34)">
+                  <g class="leaf-l1">
+                    <path d="M 0 0 C -18 -14, -22 -38, 0 -52 C 20 -36, 16 -14, 0 0 Z" fill="url(#leafGrad)" />
+                    <path d="M 0 -2 L 0 -42" stroke="rgba(245, 240, 232, 0.28)" stroke-width="1.2" fill="none" />
+                  </g>
+                </g>
+
+                <!-- Daun bawah kanan -->
+                <g transform="translate(1, -46)">
+                  <g class="leaf-r1">
+                    <path d="M 0 0 C -18 -14, -20 -36, 0 -50 C 20 -36, 16 -14, 0 0 Z" fill="url(#leafGrad)" />
+                    <path d="M 0 -2 L 0 -40" stroke="rgba(245, 240, 232, 0.26)" stroke-width="1.2" fill="none" />
+                  </g>
+                </g>
+
+                <!-- Daun atas kiri -->
+                <g transform="translate(0, -76)">
+                  <g class="leaf-l2">
+                    <path d="M 0 0 C -14 -12, -16 -30, 0 -42 C 16 -30, 14 -12, 0 0 Z" fill="#5e786a" />
+                    <path d="M 0 -2 L 0 -32" stroke="rgba(245, 240, 232, 0.24)" stroke-width="1.1" fill="none" />
+                  </g>
+                </g>
+
+                <!-- Daun atas kanan -->
+                <g transform="translate(2, -88)">
+                  <g class="leaf-r2">
+                    <path d="M 0 0 C -14 -12, -16 -28, 0 -40 C 16 -28, 14 -12, 0 0 Z" fill="#587064" />
+                    <path d="M 0 -2 L 0 -30" stroke="rgba(245, 240, 232, 0.24)" stroke-width="1.1" fill="none" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- KEPALA BUNGA (bergerak naik & mekar perlahan berlapis) -->
+          <g class="bloom-head-pos">
+            <g class="stem-sway">
+              <g class="bloom-scale">
+                <!-- Sepal / kelopak penyangga hijau -->
+                <g class="p-sepal-l">
+                  <path d="M 0 6 C -11 -2, -12 -18, 0 -28 C 8 -18, 9 -2, 0 6 Z" fill="#4e6659" />
+                </g>
+                <g class="p-sepal-r">
+                  <path d="M 0 6 C -9 -2, -8 -18, 0 -28 C 12 -18, 11 -2, 0 6 Z" fill="#465c50" />
+                </g>
+
+                <!-- Lapisan kelopak terluar -->
+                <g class="p-out-l">
+                  <path d="M 0 4 C -24 -14, -26 -48, 0 -64 C 24 -48, 22 -14, 0 4 Z" fill="url(#petalOuterGrad)" />
+                </g>
+                <g class="p-out-r">
+                  <path d="M 0 4 C -22 -14, -24 -48, 0 -64 C 26 -48, 24 -14, 0 4 Z" fill="url(#petalOuterGrad)" />
+                </g>
+
+                <!-- Lapisan kelopak tengah -->
+                <g class="p-mid-l">
+                  <path d="M 0 4 C -20 -12, -22 -44, 0 -58 C 20 -44, 18 -12, 0 4 Z" fill="url(#petalMidGrad)" />
+                </g>
+                <g class="p-mid-r">
+                  <path d="M 0 4 C -18 -12, -20 -44, 0 -58 C 22 -44, 20 -12, 0 4 Z" fill="url(#petalMidGrad)" />
+                </g>
+
+                <!-- Kelopak pusat -->
+                <g class="p-center">
+                  <path d="M 0 4 C -16 -12, -18 -40, 0 -54 C 18 -40, 16 -12, 0 4 Z" fill="url(#petalInnerGrad)" />
+                </g>
+
+                <!-- Benang sari emas lembut -->
+                <g class="stamens">
+                  <line x1="0" y1="-4" x2="-9" y2="-28" stroke="#e4bc7a" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="-9" cy="-29" r="2.2" fill="#f3d49b" />
+                  <line x1="0" y1="-4" x2="0" y2="-33" stroke="#e4bc7a" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="0" cy="-34" r="2.5" fill="#f8e1b6" />
+                  <line x1="0" y1="-4" x2="9" y2="-27" stroke="#e4bc7a" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="9" cy="-28" r="2.2" fill="#f3d49b" />
+                </g>
+
+                <!-- Lapisan kelopak depan -->
+                <g class="p-in-l">
+                  <path d="M 0 4 C -15 -10, -16 -36, 0 -47 C 14 -36, 12 -10, 0 4 Z" fill="url(#petalInnerGrad)" opacity="0.95" />
+                </g>
+                <g class="p-in-r">
+                  <path d="M 0 4 C -12 -10, -14 -36, 0 -47 C 16 -36, 15 -10, 0 4 Z" fill="url(#petalInnerGrad)" opacity="0.95" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- POT TERAKOTA MINIMALIS -->
+          <g>
+            <!-- Tanah atas -->
+            <ellipse cx="150" cy="236" rx="44" ry="8.5" fill="#3a261f" />
+            <ellipse class="soil-wet" cx="150" cy="236" rx="34" ry="6.2" fill="#1e130f" />
+            <!-- Riak air lembut di tanah -->
+            <g transform="translate(150, 236)">
+              <ellipse class="soil-ripple" cx="0" cy="0" rx="16" ry="3.6" fill="none" stroke="rgba(186, 222, 238, 0.55)" stroke-width="1" />
+              <ellipse class="soil-ripple r2" cx="0" cy="0" rx="14" ry="3" fill="none" stroke="rgba(186, 222, 238, 0.45)" stroke-width="1" />
+            </g>
+            <!-- Bibir pot -->
+            <path d="M 103 234 L 197 234 L 194 246 C 175 250, 125 250, 106 246 Z" fill="#a86750" />
+            <ellipse cx="150" cy="234" rx="47" ry="6.5" fill="none" stroke="rgba(255, 222, 200, 0.16)" stroke-width="1" />
+            <!-- Badan pot -->
+            <path d="M 109 246 L 191 246 L 180 293 C 179 296, 121 296, 120 293 Z" fill="url(#potGrad)" />
+            <!-- Garis hias ukir halus di pot -->
+            <path d="M 114 260 Q 150 264 186 260" stroke="rgba(250, 228, 212, 0.22)" stroke-width="1" fill="none" />
+          </g>
+
+          <!-- TETESAN AIR -->
+          <g class="water-drops">
+            <path class="drop drop-1" d="M 164 118 Q 160 126 164 129 Q 168 126 164 118 Z" fill="#c7e4ee" />
+            <path class="drop drop-2" d="M 159 122 Q 155 130 159 133 Q 163 130 159 122 Z" fill="#b4d9e6" />
+            <path class="drop drop-3" d="M 169 122 Q 165 130 169 133 Q 173 130 169 122 Z" fill="#d3ebf2" />
+            <path class="drop drop-4" d="M 162 126 Q 159 133 162 136 Q 165 133 162 126 Z" fill="#b4d9e6" />
+            <path class="drop drop-5" d="M 167 115 Q 164 122 167 125 Q 170 122 167 115 Z" fill="#c7e4ee" />
+          </g>
+
+          <!-- TEKO SIRAM MINIMALIS (muncul dari kanan, miring menyiram, lalu pergi) -->
+          <g class="can-mover">
+            <g class="can-pivot">
+              <!-- Gagang -->
+              <path d="M 24 -4 C 44 -14, 48 20, 24 22" fill="none" stroke="#c89f72" stroke-width="3.2" stroke-linecap="round" />
+              <!-- Moncong panjang -->
+              <path d="M -8 10 L -34 -8" stroke="#d8b58a" stroke-width="5.5" stroke-linecap="round" />
+              <ellipse cx="-35" cy="-9" rx="3.2" ry="6" transform="rotate(-38 -35 -9)" fill="#e7cba4" />
+              <!-- Badan teko -->
+              <rect x="-10" y="-4" width="34" height="32" rx="6" fill="#d2aa7c" />
+              <path d="M -10 2 L 24 2" stroke="rgba(255, 244, 226, 0.4)" stroke-width="1.4" />
+              <path d="M -4 -4 L -4 -8 L 18 -8 L 18 -4" fill="#b68c5e" />
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <p class="flower-prompt" id="flowerPrompt">Sentuh bunga kecil ini untuk menyiramnya</p>
+    </div>
+
+    <!-- KALIMAT PENUTUP (Baru muncul setelah bunga selesai mekar) -->
+    <div class="closing-reveal-wrap" id="closingWrap">
+      <div class="closing-reveal-inner">
+        <div class="closing-content">
+          <div class="closing-tag" id="closingTag"></div>
+          <h2 class="closing-title" id="closingTitle"></h2>
+          <p class="closing-text" id="closingText"></p>
+          <p class="closing-quote" id="closingQuote"></p>
+
+          <div class="closing-actions">
+            <button class="replay-btn" id="replayBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Kembali ke Awal</span>
+            </button>
+            <button class="rebloom-btn" id="rebloomBtn" type="button">Siram ulang bunga</button>
+          </div>
+
+          <p class="footer-note" id="footerNote"></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Audio (simpan file di asset/music/lagu.mp3) -->
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <button class="music-pill" id="musicToggle" type="button" aria-label="Putar atau jeda musik">
+    <span class="music-icon" id="musicIcon">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+    </span>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="musicLabel">Putar Lagu</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox Preview Foto -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan penuh foto">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup">&times;</button>
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       KONFIGURASI CLIENT — CUKUP EDIT BAGIAN INI SETIAP ADA CLIENT BARU
+       ===================================================================== */
+    const CONFIG = {
+      namaIbu: "Mama",                  // Contoh: "Ibu Ratna" atau "Bunda"
+      namaPengirim: "Anakmu",           // Contoh: "Raka" atau "Nadia"
+
+      // Halaman Pembuka (muncul pelan satu per satu)
+      heroDate: "22 Desember • Hari Ibu",
+      heroTitleTop: "Selamat",
+      heroTitleMain: "Hari Ibu",
+      heroForPrefix: "Untuk",           // Otomatis diikuti namaIbu
+      heroLines: [
+        "Sebelum semua cerita ini bergulir, terima kasih sudah selalu menjadi tempat paling tenang untuk pulang.",
+        "Di antara hari-hari yang berjalan terlalu cepat, izinkan halaman ini berhenti sejenak hanya untukmu.",
+      ],
+      heroButton: "Mulai Perjalanan",
+
+      // Musik latar (simpan file di asset/music/)
+      music: {
+        file: "asset/music/lagu.mp3",
+        title: "Lagu Untuk Ibu",
+      },
+
+      // Section Horizontal Scroll (8 Foto Kenangan)
+      journeyEyebrow: "Cerita Kita",
+      journeyTitle: "Dari Langkah Pertama hingga Hari Ini",
+      journeyDesc:
+        "Setiap foto menyimpan satu bagian kecil dari cara Ibu menemani tumbuh kembangku tanpa banyak bicara.",
+      journeyOutro:
+        "Dan meski langkahku kini semakin jauh, doa Ibu tetap menjadi rumah paling tenang.",
+      growthStages: [
+        "Masa Balita",
+        "Masa Kecil",
+        "Masa Remaja",
+        "Hingga Dewasa",
+      ],
+      photos: [
+        { file: "asset/photo/foto-1.jpg", year: "Bab 01", caption: "Awal dari segalanya, di dalam pelukan paling aman." },
+        { file: "asset/photo/foto-2.jpg", year: "Bab 02", caption: "Tawa kecil yang selalu Ibu jaga tanpa pernah lelah." },
+        { file: "asset/photo/foto-3.jpg", year: "Bab 03", caption: "Tangan yang sabar menuntun setiap langkah pertama." },
+        { file: "asset/photo/foto-4.jpg", year: "Bab 04", caption: "Masa kecil yang sederhana, tapi selalu terasa cukup." },
+        { file: "asset/photo/foto-5.jpg", year: "Bab 05", caption: "Ibu yang selalu percaya, bahkan saat aku ragu." },
+        { file: "asset/photo/foto-6.jpg", year: "Bab 06", caption: "Tumbuh lebih tinggi, tetap mencari senyum yang sama." },
+        { file: "asset/photo/foto-7.jpg", year: "Bab 07", caption: "Belajar kuat dari caramu bertahan dalam diam." },
+        { file: "asset/photo/foto-8.jpg", year: "Bab 08", caption: "Sampai hari ini, terima kasih sudah selalu ada." },
+      ],
+
+      // Section Surat Interaktif (Amplop)
+      letterLabel: "Sepucuk Pesan",
+      letterIntroTitle: "Ada satu surat kecil untukmu",
+      letterHint: "Ketuk amplop untuk membuka surat",
+      letterSalutationPrefix: "Untuk",  // Otomatis diikuti namaIbu
+      letterParagraphs: [
+        "Mungkin aku jarang mengucapkannya secara langsung, apalagi di sela hari yang sibuk. Tapi dari sekian banyak hal yang aku syukuri, bisa tumbuh di bawah doa dan sabarmu adalah yang paling utama.",
+        "Aku masih sering ingat hal-hal kecil yang dulu terlihat biasa—masakanmu, pesan singkat yang menanyakan sudah makan atau belum, sampai cara diam-diammu menenangkan semuanya saat aku pulang dalam keadaan lelah.",
+        "Sekarang aku baru benar-benar paham bahwa tidak semua hal harus dijelaskan dengan suara keras. Banyak bentuk sayangmu justru bekerja dalam diam, setiap hari, tanpa pernah meminta balasan.",
+        "Semoga Ibu selalu diberi kesehatan, hari-hari yang ringan, dan lebih banyak alasan untuk tersenyum. Terima kasih sudah tetap di sini, dengan hangat yang sama.",
+      ],
+      letterClosing: "Dengan penuh hormat dan sayang,",
+
+      // Section Penutup (Muncul setelah bunga kecil disiram & mekar)
+      bloomLead: "Satu hal kecil sebelum selesai",
+      bloomPromptIdle: "Sentuh bunga kecil ini untuk menyiramnya",
+      bloomPromptWatering: "Menyiram pelan...",
+      bloomPromptBlooming: "Tumbuh perlahan, seperti segala doa yang Ibu rawat...",
+      closingTag: "Sampai Kapan Pun",
+      closingTitle: "Sehat dan Bahagia Selalu",
+      closingText:
+        "Sama seperti bunga kecil yang tumbuh karena dirawat dengan sabar, banyak hal baik di hidup kami bisa mekar hari ini karena kesetiaan seorang ibu menjaganya sejak awal.",
+      closingQuote:
+        "“Tidak perlu selalu hebat setiap hari—kehadiranmu saja sudah cukup membuat rumah terasa utuh.”",
+      footerNote: "Selamat Hari Ibu • Dibuat dengan sepenuh hati",
+    };
+
+    /* =====================================================================
+       INISIALISASI KONTEN
+       ===================================================================== */
+    const $ = (id) => document.getElementById(id);
+
+    document.title = `Selamat Hari Ibu — Untuk ${CONFIG.namaIbu}`;
+    $("heroDate").textContent = CONFIG.heroDate;
+    $("heroTitleTop").textContent = CONFIG.heroTitleTop;
+    $("heroTitleMain").textContent = CONFIG.heroTitleMain;
+    $("heroFor").textContent = `${CONFIG.heroForPrefix} ${CONFIG.namaIbu},`;
+    $("heroButtonText").textContent = CONFIG.heroButton;
+
+    // Baris pengantar hero muncul berurutan pelan
+    const heroLinesEl = $("heroLines");
+    CONFIG.heroLines.forEach((line, idx) => {
+      const p = document.createElement("p");
+      p.className = "hero-whisper";
+      p.style.transitionDelay = `${3.25 + idx * 0.9}s`;
+      p.textContent = line;
+      heroLinesEl.appendChild(p);
+    });
+
+    // Jalankan animasi pembuka tepat setelah frame pertama siap
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => $("hero").classList.add("is-ready"));
+    });
+
+    // Journey text
+    $("journeyEyebrow").textContent = CONFIG.journeyEyebrow;
+    $("journeyTitle").textContent = CONFIG.journeyTitle;
+    $("journeyDesc").textContent = CONFIG.journeyDesc;
+    $("journeyOutro").textContent = CONFIG.journeyOutro;
+
+    // Surat / Amplop text
+    $("letterLabel").textContent = CONFIG.letterLabel;
+    $("letterIntroTitle").textContent = CONFIG.letterIntroTitle;
+    $("envelopeHint").textContent = CONFIG.letterHint;
+    $("slipTo").textContent = `${CONFIG.letterSalutationPrefix} ${CONFIG.namaIbu}`;
+    $("letterTitle").textContent = `${CONFIG.letterSalutationPrefix} ${CONFIG.namaIbu},`;
+    $("letterClosing").textContent = CONFIG.letterClosing;
+    $("letterSender").textContent = CONFIG.namaPengirim;
+    $("waxMonogram").textContent = (CONFIG.namaIbu.trim().charAt(0) || "I").toUpperCase();
+
+    const letterBody = $("letterBody");
+    CONFIG.letterParagraphs.forEach((text, idx) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      p.style.transitionDelay = `${1.35 + idx * 0.16}s`;
+      letterBody.appendChild(p);
+    });
+
+    // Closing text
+    $("bloomLead").textContent = CONFIG.bloomLead;
+    $("flowerPrompt").textContent = CONFIG.bloomPromptIdle;
+    $("closingTag").textContent = CONFIG.closingTag;
+    $("closingTitle").textContent = `${CONFIG.closingTitle}, ${CONFIG.namaIbu}`;
+    $("closingText").textContent = CONFIG.closingText;
+    $("closingQuote").textContent = CONFIG.closingQuote;
+    $("footerNote").textContent = CONFIG.footerNote;
+
+    // Musik
+    const bgMusic = $("bgMusic");
+    const musicToggle = $("musicToggle");
+    const musicIcon = $("musicIcon");
+    const musicLabel = $("musicLabel");
+    bgMusic.src = CONFIG.music.file;
+    bgMusic.volume = 0.65;
+    musicLabel.textContent = CONFIG.music.title;
+
+    /* =====================================================================
+       RENDER 8 KARTU FOTO & MARKER TANAH (JOURNEY)
+       ===================================================================== */
+    const groundMarks = $("groundMarks");
+    for (let i = 0; i < 65; i++) {
+      const m = document.createElement("span");
+      m.className = "ground-mark";
+      groundMarks.appendChild(m);
+    }
+
+    const photosMount = $("photosMount");
+    const cardTiltPattern = [-2.2, 1.8, -1.5, 2.2, -1.8, 1.5, -2, 1.2];
+    const cardOffsetPattern = [-18, 20, -10, 22, -20, 16, -12, 18];
+    const photoCards = [];
+
+    CONFIG.photos.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "memory-card";
+      card.style.setProperty("--tilt", `${cardTiltPattern[index % cardTiltPattern.length]}deg`);
+      card.style.setProperty("--offset-y", `${cardOffsetPattern[index % cardOffsetPattern.length]}px`);
+
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "photo-placeholder";
+      placeholder.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <path d="M21 15l-5-5L5 21"></path>
+        </svg>
+      `;
+      const phTitle = document.createElement("strong");
+      phTitle.textContent = `Foto ${String(index + 1).padStart(2, "0")}`;
+      const phPath = document.createElement("span");
+      phPath.textContent = item.file;
+      placeholder.append(phTitle, phPath);
+
+      const img = document.createElement("img");
+      img.src = item.file;
+      img.alt = item.caption;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.style.opacity = "0";
+      img.style.transition = "opacity 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)";
+
+      let isLoaded = false;
+      img.addEventListener("load", () => {
+        isLoaded = true;
+        img.style.opacity = "1";
+        placeholder.style.display = "none";
+      });
+      img.addEventListener("error", () => {
+        isLoaded = false;
+        img.style.display = "none";
+        placeholder.style.display = "flex";
+      });
+
+      const badge = document.createElement("div");
+      badge.className = "photo-badge";
+      badge.textContent = String(index + 1).padStart(2, "0");
+
+      frame.append(placeholder, img, badge);
+
+      const meta = document.createElement("div");
+      meta.className = "memory-meta";
+      const yearEl = document.createElement("div");
+      yearEl.className = "memory-year";
+      yearEl.textContent = item.year;
+      const capEl = document.createElement("p");
+      capEl.className = "memory-caption";
+      capEl.textContent = item.caption;
+      meta.append(yearEl, capEl);
+
+      card.append(frame, meta);
+      card.addEventListener("click", () => {
+        if (isLoaded) openLightbox(item.file, item.caption);
+      });
+
+      photosMount.appendChild(card);
+      photoCards.push(card);
+    });
+
+    /* =====================================================================
+       TOAST & AUDIO
+       ===================================================================== */
+    const toast = $("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function setMusicUI(playing) {
+      musicToggle.classList.toggle("playing", playing);
+      musicIcon.innerHTML = playing
+        ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`
+        : `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+    }
+
+    async function toggleMusic(forcePlay = false) {
+      if (forcePlay && !bgMusic.paused) return;
+      try {
+        if (bgMusic.paused) {
+          await bgMusic.play();
+          setMusicUI(true);
+        } else {
+          bgMusic.pause();
+          setMusicUI(false);
+        }
+      } catch {
+        setMusicUI(false);
+        if (!forcePlay) showToast(`Letakkan file musik di ${CONFIG.music.file}`);
+      }
+    }
+
+    musicToggle.addEventListener("click", () => toggleMusic(false));
+
+    $("startBtn").addEventListener("click", () => {
+      toggleMusic(true);
+      $("journey").scrollIntoView({ behavior: "smooth" });
+    });
+
+    $("replayBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* =====================================================================
+       INTERAKSI AMPLOP SURAT
+       ===================================================================== */
+    const envelopeStage = $("envelopeStage");
+    const envelopeBtn = $("envelopeBtn");
+    const refoldBtn = $("refoldBtn");
+
+    function setEnvelopeOpen(open) {
+      envelopeStage.classList.toggle("is-open", open);
+      envelopeBtn.classList.toggle("is-open", open);
+      envelopeBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    envelopeBtn.addEventListener("click", () => {
+      const willOpen = !envelopeStage.classList.contains("is-open");
+      setEnvelopeOpen(willOpen);
+    });
+
+    refoldBtn.addEventListener("click", () => {
+      setEnvelopeOpen(false);
+      $("ucapan").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    /* =====================================================================
+       INTERAKSI BUNGA: KLIK → SIRAM → MEKAR → MUNCUL CLOSING
+       ===================================================================== */
+    const closingSection = $("penutup");
+    const flowerStage = $("flowerStage");
+    const flowerTrigger = $("flowerTrigger");
+    const flowerPrompt = $("flowerPrompt");
+    const rebloomBtn = $("rebloomBtn");
+
+    let bloomTimers = [];
+    let flowerState = "idle"; // idle | running | bloomed
+
+    function clearBloomTimers() {
+      bloomTimers.forEach((id) => clearTimeout(id));
+      bloomTimers = [];
+    }
+
+    function resetFlower() {
+      clearBloomTimers();
+      flowerState = "idle";
+      flowerStage.classList.remove(
+        "has-started",
+        "is-watering",
+        "is-pouring",
+        "is-done-watering",
+        "is-blooming",
+        "is-bloomed"
+      );
+      closingSection.classList.remove("show-closing");
+      flowerPrompt.textContent = CONFIG.bloomPromptIdle;
+      flowerPrompt.style.opacity = "1";
+    }
+
+    function startWaterAndBloom() {
+      if (flowerState === "running") return;
+      if (flowerState === "bloomed") return;
+
+      clearBloomTimers();
+      flowerState = "running";
+      flowerStage.classList.add("has-started", "is-watering");
+      flowerPrompt.textContent = CONFIG.bloomPromptWatering;
+
+      // 1) Mulai menuang air setelah teko tiba & miring
+      bloomTimers.push(
+        setTimeout(() => {
+          flowerStage.classList.add("is-pouring");
+        }, 700)
+      );
+
+      // 2) Batang & daun mulai tumbuh sementara tanah lembap
+      bloomTimers.push(
+        setTimeout(() => {
+          flowerStage.classList.add("is-blooming");
+          flowerPrompt.textContent = CONFIG.bloomPromptBlooming;
+        }, 1850)
+      );
+
+      // 3) Hentikan tetesan air & tarik teko pergi pelan
+      bloomTimers.push(
+        setTimeout(() => {
+          flowerStage.classList.remove("is-pouring");
+          flowerStage.classList.add("is-done-watering");
+        }, 2800)
+      );
+
+      // 4) Setelah kelopak mekar penuh, munculkan ayunan lembut + kalimat penutup
+      bloomTimers.push(
+        setTimeout(() => {
+          flowerStage.classList.add("is-bloomed");
+          flowerPrompt.style.opacity = "0";
+          closingSection.classList.add("show-closing");
+          flowerState = "bloomed";
+        }, 5150)
+      );
+    }
+
+    flowerTrigger.addEventListener("click", startWaterAndBloom);
+    rebloomBtn.addEventListener("click", () => {
+      resetFlower();
+      setTimeout(startWaterAndBloom, 260);
+    });
+
+    /* =====================================================================
+       LIGHTBOX
+       ===================================================================== */
+    const lightbox = $("lightbox");
+    const lightboxImg = $("lightboxImg");
+    const lightboxCaption = $("lightboxCaption");
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    $("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* =====================================================================
+       ENGINE HORIZONTAL SCROLL + ANIMASI PERTUMBUHAN IBU & ANAK (UTUH)
+       ===================================================================== */
+    const journeyWrapper = $("journey");
+    const journeyTrack = $("journeyTrack");
+    const parallaxHills = $("parallaxHills");
+    const sunsetGlow = $("sunsetGlow");
+    const progressBar = $("progressBar");
+    const stageLabel = $("stageLabel");
+    const photoCounter = $("photoCounter");
+    const duoHeart = $("duoHeart");
+    const momSilver = $("momSilver");
+
+    const stageEls = [
+      $("childStage1"),
+      $("childStage2"),
+      $("childStage3"),
+      $("childStage4"),
+    ];
+
+    let maxTranslate = 0;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let lastActiveStage = -1;
+    let lastPhotoIndex = -1;
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const smoothstep = (t) => {
+      const c = clamp(t, 0, 1);
+      return c * c * (3 - 2 * c);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function setRot(id, deg, cx, cy) {
+      const el = $(id);
+      if (el) el.setAttribute("transform", `rotate(${deg.toFixed(2)} ${cx} ${cy})`);
+    }
+
+    function updateMetrics() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      maxTranslate = Math.max(0, journeyTrack.scrollWidth - vw);
+      const pace = vw < 720 ? 1.05 : 0.92;
+      journeyWrapper.style.height = `${maxTranslate * pace + vh}px`;
+    }
+
+    function readScrollProgress() {
+      const rect = journeyWrapper.getBoundingClientRect();
+      const scrollable = journeyWrapper.offsetHeight - window.innerHeight;
+      targetProgress = scrollable > 0 ? clamp(-rect.top / scrollable, 0, 1) : 0;
+    }
+
+    function updateDuoCharacter(p, motionAmp) {
+      const walkPhase = p * 98;
+      const stride = Math.sin(walkPhase) * motionAmp;
+      const bob = -Math.abs(Math.sin(walkPhase)) * 3.2 * motionAmp;
+
+      $("motherGroup").setAttribute("transform", `translate(0 ${bob.toFixed(2)})`);
+      setRot("momLegFront", stride * 12, 91, 152);
+      setRot("momLegBack", -stride * 12, 84, 152);
+      setRot("momArmBack", -stride * 14, 80, 86);
+
+      let armAngle;
+      if (p < 0.3) armAngle = lerp(-35, -42, p / 0.3);
+      else if (p < 0.65) armAngle = lerp(-42, -22, (p - 0.3) / 0.35);
+      else armAngle = lerp(-22, -14, (p - 0.65) / 0.35);
+      setRot("momArmRight", armAngle + stride * 4, 96, 86);
+
+      momSilver.setAttribute("opacity", (smoothstep((p - 0.45) / 0.5) * 0.78).toFixed(2));
+
+      const fade = 0.05;
+      const bounds = [
+        { s: 0, e: 0.25, cx: 136, p0: 0, p1: 0.25 },
+        { s: 0.25, e: 0.5, cx: 144, p0: 0.25, p1: 0.5 },
+        { s: 0.5, e: 0.75, cx: 148, p0: 0.5, p1: 0.75 },
+        { s: 0.75, e: 1.0, cx: 148, p0: 0.75, p1: 1.0 },
+      ];
+
+      bounds.forEach((b, i) => {
+        let weight = 1;
+        if (i > 0 && p < b.s + fade) {
+          weight = smoothstep((p - (b.s - fade)) / (fade * 2));
+        }
+        if (i < 3 && p > b.e - fade) {
+          weight = Math.min(weight, 1 - smoothstep((p - (b.e - fade)) / (fade * 2)));
+        }
+
+        const localProgress = clamp((p - b.p0) / (b.p1 - b.p0), 0, 1);
+        const microScale = lerp(0.95, 1.03, localProgress);
+        const stageEl = stageEls[i];
+        stageEl.setAttribute("opacity", weight.toFixed(3));
+        stageEl.setAttribute(
+          "transform",
+          `translate(0 ${(bob * (0.9 + i * 0.05)).toFixed(2)}) translate(${b.cx} 205) scale(${microScale.toFixed(3)}) translate(${-b.cx} -205)`
+        );
+      });
+
+      setRot("c1LegFront", -stride * 16, 139, 183);
+      setRot("c1LegBack", stride * 16, 133, 183);
+      setRot("c1ArmFront", -stride * 14, 142, 159);
+
+      setRot("c2LegFront", -stride * 14, 147, 166);
+      setRot("c2LegBack", stride * 14, 141, 166);
+      setRot("c2ArmFront", stride * 12, 151, 130);
+
+      setRot("c3LegFront", -stride * 13, 151, 144);
+      setRot("c3LegBack", stride * 13, 145, 144);
+      setRot("c3ArmFront", stride * 11, 156, 97);
+
+      setRot("c4LegFront", -stride * 11, 152, 134);
+      setRot("c4LegBack", stride * 11, 144, 134);
+      setRot("c4ArmFront", stride * 9, 159, 74);
+
+      const heartOp = smoothstep((p - 0.85) / 0.12);
+      const heartY = 22 - heartOp * 6;
+      duoHeart.setAttribute("opacity", (heartOp * 0.9).toFixed(2));
+      duoHeart.setAttribute("transform", `translate(116, ${heartY.toFixed(2)}) scale(${(0.75 + heartOp * 0.25).toFixed(2)})`);
+    }
+
+    function updateHUD(p) {
+      progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
+      sunsetGlow.style.opacity = smoothstep((p - 0.35) / 0.65).toFixed(3);
+
+      const stageIdx = Math.min(3, Math.floor(p * 4));
+      if (stageIdx !== lastActiveStage) {
+        lastActiveStage = stageIdx;
+        stageLabel.textContent = CONFIG.growthStages[stageIdx] || "";
+      }
+
+      const totalPhotos = CONFIG.photos.length;
+      const photoIdx = Math.min(totalPhotos - 1, Math.floor(p * totalPhotos));
+      if (photoIdx !== lastPhotoIndex) {
+        lastPhotoIndex = photoIdx;
+        photoCounter.textContent = `${String(photoIdx + 1).padStart(2, "0")} / ${String(totalPhotos).padStart(2, "0")}`;
+        photoCards.forEach((card, i) => card.classList.toggle("is-active", i === photoIdx && p > 0.03));
+      }
+    }
+
+    function animate() {
+      readScrollProgress();
+      const diff = targetProgress - currentProgress;
+      currentProgress += diff * 0.085;
+      if (Math.abs(diff) < 0.00015) currentProgress = targetProgress;
+
+      const motionAmp = clamp(Math.abs(diff) * 95, 0, 1);
+
+      const x = -currentProgress * maxTranslate;
+      journeyTrack.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      parallaxHills.style.transform = `translate3d(${(x * 0.2).toFixed(2)}px, 0, 0)`;
+      groundMarks.style.transform = `translate3d(${(x * 0.72).toFixed(2)}px, 0, 0)`;
+
+      updateDuoCharacter(currentProgress, motionAmp);
+      updateHUD(currentProgress);
+
+      requestAnimationFrame(animate);
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    window.addEventListener("resize", updateMetrics);
+    window.addEventListener("load", () => {
+      updateMetrics();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateMetrics);
+      }
+    });
+    updateMetrics();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
